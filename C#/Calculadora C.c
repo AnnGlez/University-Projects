@@ -42,7 +42,7 @@ int main(){ //esta es la funcion principal donde trabajara el programa
 		default : printf("SYNTAX ERROR Esta opcion no existe"); //si el usuario ingresa una opcion diferente a los casos se le mandara a este mensaje que dice que dicho valor ingresado no pertenece a las opciones
 		
 	} //aqui termina la estructura switch 
-		printf("\n¿Desea realizar otra operacion? (1: si/2: no): "); //este mensaje sirve para determinar si el programa debe reiniciarse o si terminara. si el valor ingresado es 1 entonces el bucle while repetira el programa
+		printf("\nÂ¿Desea realizar otra operacion? (1: si/2: no): "); //este mensaje sirve para determinar si el programa debe reiniciarse o si terminara. si el valor ingresado es 1 entonces el bucle while repetira el programa
 	scanf("%d",&retornar);
     } while (retornar == 1); //en caso de que retornar sea diferente a 1 se concluye dicho proceso y se cerrara el programa
 		
