@@ -6,7 +6,7 @@ float salario, estudiambre, impuestos, descuento, tasadeimp;
     printf("Ingrese su salario Anual: ");
     scanf("%f",&salario);
 
-    printf("¿Es estudiante? (1.si/2.no)");
+    printf("Â¿Es estudiante? (1.si/2.no)");
     scanf("%f",&estudiambre);
 
     if(salario<=50000)
