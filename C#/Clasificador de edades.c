@@ -48,7 +48,7 @@ int main()
             printf("6) Entre 40 y 44\n");
             printf("7) Entre 45 y 54\n");
             printf("8) Mas de 55\n");
-            printf("¿Que rango de a%co tienes mi rey: ",164);
+            printf("Â¿Que rango de a%co tienes mi rey: ",164);
             scanf("%d", & rango);
 
             switch(rango){
