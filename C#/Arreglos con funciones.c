@@ -67,7 +67,7 @@ void Menu(char Name[],char LastName[],int age,int cal)
 {
     int opc;
     do{
-    printf("Bienvenido al menu ¿Que quieres hacer?\n");
+    printf("Bienvenido al menu Â¿Que quieres hacer?\n");
     printf("1)Mostrar Nombre\n");
     printf("2)Mostrar Apellido\n");
     printf("3)Modificar Nombre\n");
