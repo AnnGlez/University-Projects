@@ -1,0 +1,48 @@
+#include <iostream>
+
+using namespace std;
+
+void Mostrar(int cadena[], int numelementos){
+    cout<<"Los elementos del arreglo sin ordenar son: ";
+    for(int i=0;i<numelementos;i++){
+        cout<<cadena[i]<<" ";
+    }
+}
+
+void Ordinsercion(int cadena[], int numelements){
+    int i, j, aux;
+    
+    for(i=1; i<numelements; i++){
+		j=i;
+		aux=cadena[i];
+        while(j>0 && aux <cadena[j-1]){
+        cadena[j]=cadena[j-1];
+        j--;
+		}
+		cadena[j]=aux;
+	}
+}
+void MostrarOrdenado(int cadena[], int limite){
+    cout<<"\nLos elementos del arreglo ordenado son: ";
+    for(int i=0;i<limite;i++){
+        cout<<cadena[i]<<" ";
+    }
+}
+
+
+int main(){
+    int chain[10];
+    int numelements=10;
+    cout<<"Metodos de ordenamiento  \n3.Ordenamiento por Insercion"<<endl;
+    
+    cout<<"Ingrese los elementos de la cadena\n";
+    for(int i=0;i<numelements;i++){
+    cout<<"Elemento ["<<i<<"] :";
+    cin>>chain[i];
+    }
+    
+    Mostrar(chain,numelements);
+    Ordinsercion(chain,numelements);
+    MostrarOrdenado(chain,numelements);
+    
+}

@@ -1,0 +1,95 @@
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+
+using namespace std;
+
+void intercambiar(int& x, int& y){
+    int aux=x;
+    x=y;
+    y=aux;
+}
+
+void Mostrar(int* arreglo, int tamaño){
+    cout<<"Imprimir elementos del arreglo dinamico: ";
+    for(int i=0;i<tamaño;i++){
+        cout<<arreglo[i]<<" ";
+    }
+    cout<<endl;
+}
+
+
+void OrdShell(int* cadena, int numelements){
+    int i, j, salto, k;
+    salto= numelements / 2; 
+    while (salto > 0){
+        for (i = salto; i < numelements; i++){
+            j = i - salto;
+            while (j >= 0){
+                k = j + salto;
+                if (cadena[j] <= cadena[k]){
+                    j = -1;  
+                }
+                else{
+                    intercambiar(cadena[j], cadena[k]);  
+                    j -= salto;
+                }
+            }
+        }
+        salto = salto / 2;
+    }
+}
+
+
+int busquedabin(int* array,int arraysize,int clave){
+	int central, bajo, alto;
+	int valorcentral;
+	bajo=0;
+	alto=arraysize-1;
+	while (bajo<=alto)
+	{
+		central = (bajo+alto)/2;
+		valorcentral=array[central];
+			if(clave==valorcentral){
+				return central;
+			}
+			else if (clave<valorcentral){
+				alto=central-1;
+			}
+			else{
+				bajo=central+1;
+			}
+	}
+	return -1;
+}
+int main(){
+    srand(time(0));
+    int arraysize;
+    int element;
+    arraysize= rand() % 30 + 5;
+
+    cout<<"El tamaño del arreglo es de: "<<arraysize<<endl;
+    int* array = new int[arraysize]; 
+    
+    for(int i=0;i<arraysize;i++){
+        array[i]= rand() %100;
+    }
+    Mostrar(array,arraysize);
+    OrdShell(array,arraysize);
+    cout<<"\nCual es el elemento que desea buscar en el arreglo? : ";
+	cin>>element;
+    busquedabin(array, arraysize, element);
+    
+    int resultado = busquedabin(array, arraysize, element);
+	 if (resultado != -1) {
+        cout << "Valor encontrado en la posicion " << resultado << endl;
+    } else {
+        cout << "Valor no encontrado\n";
+    }
+	cout<<"Elementos del arreglo dinamico ordenado: "<<endl;
+    Mostrar(array,arraysize);
+    
+    delete[] array;  
+return 0;
+
+}
