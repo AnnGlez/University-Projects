@@ -65,13 +65,13 @@ int main() {
     miPila.CrearPila(n_elementos);
 
     do {
-        cout << "\nBienvenido al menu, ingrese la opción que desee realizar:" << endl;
+        cout << "\nBienvenido al menu, ingrese la opciÃ³n que desee realizar:" << endl;
         cout << "1. Ver si la pila esta llena." << endl;
         cout << "2. Agregar Valor." << endl;
         cout << "3. Quitar valor." << endl;
         cout << "4. Ver ultima posicion." << endl;
         cout << "5. Salir" << endl;
-        cout << "Opción: ";
+        cout << "OpciÃ³n: ";
         cin >> opc;
 
         switch (opc) {
@@ -85,7 +85,7 @@ int main() {
                     break;
             case 5: cout << "Hasta luego." << endl;
                     break;
-            default: cout << "Ingrese una opción valida." << endl;
+            default: cout << "Ingrese una opciÃ³n valida." << endl;
         }
     } while (opc != 5);
     
