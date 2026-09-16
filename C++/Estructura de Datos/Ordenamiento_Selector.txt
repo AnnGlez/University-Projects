@@ -1,0 +1,59 @@
+#include <iostream>
+
+using namespace std;
+
+void Mostrar(int cadena[], int numelementos){
+    cout<<"Los elementos del arreglo sin ordenar son: ";
+    for(int i=0;i<numelementos;i++){
+        cout<<cadena[i]<<" ";
+    }
+}
+
+void intercambiar(int& x, int& y){
+    int aux=x;
+    x=y;
+    y=aux;
+}
+
+void Ordenamiento(int cadena[], int numelements){
+    int i, j, indicemenor;
+    
+    for(i=0; i<numelements-1; i++){
+        indicemenor = i;
+
+        for(j=i+1; j<numelements; j++){
+            if(cadena[j] < cadena[indicemenor]){
+                indicemenor = j;
+            }
+        }
+
+        if(i != indicemenor){
+            intercambiar(cadena[i], cadena[indicemenor]);
+        }
+    }
+}
+
+void MostrarOrdenado(int cadena[], int limite){
+    cout<<"\nLos elementos del arreglo ordenado son: ";
+    for(int i=0;i<limite;i++){
+        cout<<cadena[i]<<" ";
+    }
+}
+
+
+int main(){
+    int chain[10];
+    int numelements=10;
+    cout<<"Metodos de ordenamiento  \n2.Ordenamiento por seleccion"<<endl;
+    
+    cout<<"Ingrese los elementos de la cadena\n";
+    for(int i=0;i<numelements;i++){
+    cout<<"Elemento ["<<i<<"] :";
+    cin>>chain[i];
+    }
+    
+    Mostrar(chain,numelements);
+    Ordenamiento(chain,numelements);
+    MostrarOrdenado(chain,numelements);
+    
+}

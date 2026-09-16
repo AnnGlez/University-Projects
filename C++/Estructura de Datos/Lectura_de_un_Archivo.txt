@@ -1,0 +1,49 @@
+#include <iostream>
+#include <fstream>
+#include <string>
+
+int main() {
+    int Vector[10];
+    int Limite = 10;
+    char confirm;
+    std::ofstream archivo("salida.txt");
+    if (!archivo) {
+        std::cerr << "No se pudo abrir el archivo para escribir." << std::endl;
+        return 1;
+    }
+
+    archivo << "Los Elementos del arreglo unidimensional son:" << std::endl;
+    for (int i = 0; i < Limite; i++) {
+        std::cout<< "Ingrese el elemento en la posicion [" << i << "] :";
+        std::cin>> Vector[i];
+        archivo<< Vector[i]<< " ";
+    }
+    archivo << std::endl;
+
+    std::string texto;
+    std::cout<< "Escribe 'salir' para ver los elementos en 'salida.txt':" << std::endl;
+
+    while (true) {
+        std::getline(std::cin, texto);
+        if (texto == "salir") {
+            break;
+        }
+    }
+
+    archivo.close();
+    std::cout << "El arreglo se ha guardado en 'salida.txt'." << std::endl;
+    
+    std::cout<<"Desea ver los elementos de salida.txt en la ventana de comando? (y/n)";
+    std::cin>>confirm;
+    if(confirm=='y'){
+    std::ifstream LeerArchivo("salida.txt");
+    char ch;
+    while(LeerArchivo.get(ch))
+    std::cout << ch;
+    LeerArchivo.close();
+    }
+    else{
+        std::cout<<"Los elementos no se mostraran en la ventana de comando, busque salida.txt para ver los elementos."<<std::endl;
+    }
+    return 0;
+}
